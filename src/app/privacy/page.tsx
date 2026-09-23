@@ -1,0 +1,13 @@
+import { LegalSection, PublicPage } from "@/components/public/PublicSite";
+
+export default function PrivacyPage(){return <PublicPage title="Privacy notice" intro="This notice explains how Clinic AI handles information when clinics and their patients use the platform. Each clinic may also provide its own privacy notice.">
+  <p className="mb-8 text-sm text-slate-500">Last updated: 15 September 2026</p>
+  <LegalSection title="Information we handle"><p>We handle clinic account details, staff login information, patient contact details, consent records, WhatsApp messages, appointment details, uploaded clinic documents and service usage records.</p></LegalSection>
+  <LegalSection title="How information is used"><p>Information is used to provide the clinic dashboard, answer questions from approved documents, manage appointments, send approved messages, produce reports, protect accounts and support privacy requests.</p></LegalSection>
+  <LegalSection title="Who controls the information"><p>The clinic decides what patient information is collected and how it is used. Clinic AI processes that information to provide the service. Patients should contact their clinic first about their records or consent.</p></LegalSection>
+  <LegalSection title="Service providers"><p>The platform uses Google Cloud for hosting, storage, database and Vertex AI services. It uses Meta’s WhatsApp Business Platform for WhatsApp messages. Google Calendar is used only when a clinic connects its calendar.</p><p>Only the information needed for each service is sent to that provider.</p></LegalSection>
+  <LegalSection title="Storage and retention"><p>Clinic records are kept in the platform’s Google Cloud environment. Each clinic can set its retention period. Information may be retained longer where required for security, legal or dispute purposes.</p></LegalSection>
+  <LegalSection title="Security"><p>The platform uses encrypted connections, protected credentials, separate clinic workspaces, role-based access, audit records and backups. No online system can guarantee absolute security.</p></LegalSection>
+  <LegalSection title="Your choices"><p>Depending on the applicable law, you may ask to access, correct, export or delete your information, or withdraw consent for marketing messages. Contact the clinic that collected your information. Platform account holders can also use the data-request tools in their dashboard.</p></LegalSection>
+  <LegalSection title="Contact"><p>For platform privacy questions, contact <a className="font-semibold text-blue-600" href="mailto:user@example.com">user@example.com</a>. Patients should include the name of their clinic but should not email medical details.</p></LegalSection>
+</PublicPage>}

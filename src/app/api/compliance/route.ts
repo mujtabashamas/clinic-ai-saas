@@ -1,0 +1,5 @@
+import {NextRequest,NextResponse} from "next/server";
+import {createDataRequest,listAuditLogs,listDataRequests} from "@/lib/server/repositories";
+import {jsonError,readJson,requireClinicSession,text,unauthorized} from "@/lib/server/api";
+export async function GET(request:NextRequest){const session=requireClinicSession(request,["clinic_admin"]);if(!session)return unauthorized();try{const [requests,auditLogs]=await Promise.all([listDataRequests(session.clinicId!),listAuditLogs(session.clinicId!)]);return NextResponse.json({requests,auditLogs});}catch(error){return jsonError(error);}}
+export async function POST(request:NextRequest){const session=requireClinicSession(request,["clinic_admin"]);if(!session)return unauthorized();try{const body=await readJson(request);const requestType=text(body.requestType,"requestType",true)!;if(!["access","export","correction","deletion","consent_withdrawal"].includes(requestType))throw new Error("Invalid requestType");return NextResponse.json({request:await createDataRequest(session.clinicId!,{...body,requestType})},{status:201});}catch(error){return jsonError(error);}}

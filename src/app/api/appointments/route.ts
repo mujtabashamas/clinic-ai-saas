@@ -1,0 +1,6 @@
+import { NextRequest, NextResponse } from "next/server";
+import { createAppointment, listAppointments } from "@/lib/server/repositories";
+import { dateTime, requireClinicSession, jsonError, readJson, text, unauthorized } from "@/lib/server/api";
+
+export async function GET(request:NextRequest){const session=requireClinicSession(request);if(!session)return unauthorized();try{const from=dateTime(request.nextUrl.searchParams.get("from"),"from");const to=dateTime(request.nextUrl.searchParams.get("to"),"to");return NextResponse.json({appointments:await listAppointments(session.clinicId!,from,to)});}catch(error){return jsonError(error);}}
+export async function POST(request:NextRequest){const session=requireClinicSession(request);if(!session)return unauthorized();try{const body=await readJson(request);const startsAt=dateTime(body.startsAt,"startsAt",true)!;const endsAt=dateTime(body.endsAt,"endsAt")??new Date(new Date(startsAt).getTime()+30*60_000).toISOString();if(new Date(endsAt)<=new Date(startsAt))throw new Error("Invalid endsAt");return NextResponse.json({appointment:await createAppointment(session.clinicId!,{...body,service:text(body.service,"service",true),startsAt,endsAt})},{status:201});}catch(error){return jsonError(error);}}

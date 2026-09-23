@@ -1,0 +1,5 @@
+import {NextRequest,NextResponse} from "next/server";
+import {getDashboardSummary,listUsage} from "@/lib/server/repositories";
+import {jsonError,requireClinicSession,unauthorized} from "@/lib/server/api";
+function csv(value:unknown){const text=String(value??"");return `"${text.replaceAll('"','""')}"`;}
+export async function GET(request:NextRequest){const session=requireClinicSession(request,["clinic_admin"]);if(!session)return unauthorized();try{const [summary,usage]=await Promise.all([getDashboardSummary(session.clinicId!),listUsage(session.clinicId!)]);const lines=["Section,Metric,Value",...Object.entries(summary).map(([key,value])=>["Summary",key,value].map(csv).join(",")),...usage.map(row=>["Usage",`${row.provider}: ${row.event_type}`,`${row.quantity} | USD ${row.estimated_cost_usd}`].map(csv).join(","))];return new NextResponse(lines.join("\n"),{headers:{"Content-Type":"text/csv; charset=utf-8","Content-Disposition":`attachment; filename="clinic-report-${new Date().toISOString().slice(0,10)}.csv"`}});}catch(error){return jsonError(error);}}

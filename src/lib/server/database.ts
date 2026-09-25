@@ -257,7 +257,9 @@ export async function ensureDatabaseSchema() {
        ON CONFLICT (slug) DO NOTHING`,
       ["Clinic Health Group", "demo-clinic", "privacy@example.com", "18 Orchard Road, Singapore", "https://example.com", "+65 6123 4488"]
     );
-    await seedDefaultClinicDemoData(client);
+    if (process.env.SEED_DEMO_DATA === "true") {
+      await seedDefaultClinicDemoData(client);
+    }
     await client.query("COMMIT");
     return true;
   } catch (error) {

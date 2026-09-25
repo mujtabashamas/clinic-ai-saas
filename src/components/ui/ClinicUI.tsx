@@ -4,11 +4,11 @@ import { AlertCircle, Inbox, LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function PageContent({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={cn("mx-auto w-full max-w-[1440px] space-y-6 px-4 py-6 sm:px-6 lg:px-8", className)}>{children}</div>;
+  return <div className={cn("mx-auto w-full max-w-[1480px] space-y-5 px-4 py-5 sm:px-6 lg:space-y-6 lg:px-8", className)}>{children}</div>;
 }
 
-export function SectionCard({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <section className={cn("overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_10px_30px_-24px_rgba(15,58,96,0.35)]", className)}>{children}</section>;
+export function SectionCard({ children, className, id }: { children: React.ReactNode; className?: string; id?: string }) {
+  return <section id={id} className={cn("ui-card overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_8px_28px_-24px_rgba(15,58,96,0.38)]", className)}>{children}</section>;
 }
 
 export function SectionHeader({ title, description, action }: { title: string; description?: string; action?: React.ReactNode }) {
@@ -31,7 +31,7 @@ export function StatCard({ label, value, detail, icon: Icon, tone = "blue" }: { 
     red: "bg-rose-50 text-rose-600",
   };
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_10px_30px_-25px_rgba(15,58,96,0.4)]">
+    <div className="ui-card rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_8px_26px_-24px_rgba(15,58,96,0.4)] sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm font-medium text-slate-500">{label}</p>
@@ -56,15 +56,15 @@ export function StatusBadge({ children, tone = "slate" }: { children: React.Reac
 }
 
 export function PrimaryLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
-  return <Link href={href} className={cn("inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700", className)}>{children}</Link>;
+  return <Link href={href} className={cn("ui-interactive inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-900/10 hover:bg-blue-700 hover:shadow-md", className)}>{children}</Link>;
 }
 
 export function PrimaryButton({ children, className, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
-  return <button className={cn("inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50", className)} {...props}>{children}</button>;
+  return <button className={cn("ui-interactive inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-900/10 hover:bg-blue-700 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50", className)} {...props}>{children}</button>;
 }
 
 export function SecondaryButton({ children, className, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
-  return <button className={cn("inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50", className)} {...props}>{children}</button>;
+  return <button className={cn("ui-interactive inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50", className)} {...props}>{children}</button>;
 }
 
 export function DemoBanner() {
@@ -77,13 +77,13 @@ export function DemoBanner() {
 }
 
 export function LoadingState({ label = "Loading…" }: { label?: string }) {
-  return <div className="flex min-h-48 items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white text-sm text-slate-500"><LoaderCircle size={17} className="animate-spin text-blue-600" />{label}</div>;
+  return <div className="flex min-h-36 items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white text-sm text-slate-500"><LoaderCircle size={17} className="animate-spin text-blue-600" />{label}</div>;
 }
 
 export function EmptyState({ title, detail }: { title: string; detail?: string }) {
-  return <div className="flex min-h-48 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 text-center"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-500"><Inbox size={18} /></span><h2 className="mt-3 font-semibold text-slate-900">{title}</h2>{detail && <p className="mt-1 max-w-md text-sm text-slate-500">{detail}</p>}</div>;
+  return <div className="flex min-h-36 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-7 text-center"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-500"><Inbox size={18} /></span><h2 className="mt-3 font-semibold text-slate-900">{title}</h2>{detail && <p className="mt-1 max-w-md text-sm text-slate-500">{detail}</p>}</div>;
 }
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
-  return <div className="flex min-h-48 flex-col items-center justify-center rounded-2xl border border-rose-200 bg-rose-50 px-6 text-center"><AlertCircle size={20} className="text-rose-600" /><h2 className="mt-3 font-semibold text-rose-900">Unable to load data</h2><p className="mt-1 max-w-md text-sm text-rose-700">{message}</p>{onRetry && <button type="button" onClick={onRetry} className="mt-4 rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white">Try again</button>}</div>;
+  return <div className="flex min-h-36 flex-col items-center justify-center rounded-2xl border border-rose-200 bg-rose-50 px-6 py-7 text-center"><AlertCircle size={20} className="text-rose-600" /><h2 className="mt-3 font-semibold text-rose-900">Unable to load data</h2><p className="mt-1 max-w-md text-sm text-rose-700">{message}</p>{onRetry && <button type="button" onClick={onRetry} className="ui-interactive mt-4 rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white">Try again</button>}</div>;
 }

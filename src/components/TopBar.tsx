@@ -10,7 +10,8 @@ export default function TopBar({ title, subtitle }: { title: string; subtitle?: 
         <div><h1 className="truncate text-lg font-semibold tracking-tight text-slate-900">{title}</h1>{subtitle && <p className="mt-0.5 hidden truncate text-sm text-slate-500 sm:block">{subtitle}</p>}</div>
       </div>
       <div className="flex shrink-0 items-center gap-2">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white"><UserRound size={17}/></span>
+        <span className="hidden items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 sm:inline-flex"><span className="h-2 w-2 rounded-full bg-blue-500"/>Clinic AI</span>
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-sky-500 text-white shadow-sm shadow-blue-900/15"><UserRound size={17}/></span>
       </div>
     </header>
   );

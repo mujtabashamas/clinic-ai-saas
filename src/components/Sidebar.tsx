@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import { logoutAction } from "@/app/login/actions";
 import { Activity, BarChart3, CalendarDays, CirclePlus, FileCheck2, HeartPulse, LayoutDashboard, LogOut, MessageCircle, Settings, ShieldCheck, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { isAdminNavigationActive } from "@/lib/admin-navigation";
 import type { AuthSession } from "@/lib/auth";
 
 const clinicGroups = [
@@ -35,8 +35,8 @@ const adminGroups = [
     label: "PLATFORM",
     items: [
       ["Overview", LayoutDashboard, "/admin"],
-      ["Clinics & accounts", Users, "/admin#clinics"],
-      ["Usage & costs", BarChart3, "/admin#usage"],
+      ["Clinic accounts", Users, "/admin/clinics"],
+      ["Usage & costs", BarChart3, "/admin/usage"],
       ["Add a clinic", CirclePlus, "/onboarding"],
       ["System status", ShieldCheck, "/admin/system"],
     ],
@@ -45,19 +45,11 @@ const adminGroups = [
 
 export default function Sidebar({ session }: { session: AuthSession | null }) {
   const path = usePathname();
-  const [hash, setHash] = useState("");
-  useEffect(() => {
-    const update = () => setHash(window.location.hash);
-    update();
-    window.addEventListener("hashchange", update);
-    return () => window.removeEventListener("hashchange", update);
-  }, [path]);
   const admin = session?.role === "platform_admin";
   const groups = admin ? adminGroups : clinicGroups;
 
   function activeLink(href: string) {
-    if (href === "/admin") return path === "/admin" && !hash;
-    if (href.startsWith("/admin#")) return path === "/admin" && hash === href.slice("/admin".length);
+    if (admin) return isAdminNavigationActive(path, href);
     return path === href || path.startsWith(`${href}/`);
   }
 

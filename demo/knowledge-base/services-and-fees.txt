@@ -1,0 +1,25 @@
+Clinic Health Group — Demo Services and Fees
+Version 1.0
+Effective 25 September 2026
+
+Important
+All services and prices below are fictional and are provided only for the Clinic AI product demonstration. Final fees depend on the consultation, medicines, tests and treatment required.
+
+General consultation
+A standard general-practitioner consultation starts from S$45. Medication, laboratory tests, procedures and supplies are charged separately.
+
+Health screening
+The basic health-screening package starts from S$120 and includes a medical history review, physical measurements and the tests listed in the selected package. Patients should ask clinic staff whether fasting is required for their chosen package.
+
+Vaccinations
+Adult and childhood vaccinations are available by appointment. Vaccine availability, suitability and the final fee must be confirmed by clinic staff. The assistant must not decide whether a vaccine is medically suitable for a patient.
+
+Follow-up consultation
+A routine follow-up consultation starts from S$35. The attending clinician decides whether a visit qualifies as a follow-up.
+
+Payment
+The clinic accepts major credit cards, NETS and PayNow. Payment is due after the visit. Patients should ask clinic staff directly about insurer, corporate-panel, CHAS or Medisave eligibility because coverage depends on the patient and service.
+
+Medical questions
+The WhatsApp assistant can provide clinic-approved administrative information. It cannot diagnose symptoms, recommend treatment, confirm medical suitability or interpret test results. Those questions must be passed to clinic staff.
+

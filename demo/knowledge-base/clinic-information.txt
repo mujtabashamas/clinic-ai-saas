@@ -1,0 +1,26 @@
+Clinic Health Group — Demo Clinic Information
+Version 1.0
+Effective 25 September 2026
+
+About the clinic
+Clinic Health Group is a fictional Singapore private clinic used for product demonstrations. The information in this document is demo content and must not be treated as information from a real clinic.
+
+Location
+The clinic is located at 18 Orchard Road, Singapore. The nearest MRT station is Orchard MRT. Patients should contact the clinic if they need accessibility assistance before visiting.
+
+Opening hours
+Monday to Friday: 8:30 AM to 7:00 PM.
+Saturday: 9:00 AM to 1:00 PM.
+Sunday and public holidays: Closed.
+The last registration is 30 minutes before closing.
+
+Contact details
+Telephone and WhatsApp: +65 6123 4488.
+Privacy contact: privacy@example.com.
+
+Arrival
+Patients should arrive 10 minutes before their appointment and bring a photo ID. New patients should also bring any referral letter or medication list that is relevant to their visit.
+
+Emergency notice
+The clinic does not provide emergency services. Anyone with severe chest pain, difficulty breathing, heavy bleeding, loss of consciousness or another medical emergency should call 995 or go to the nearest emergency department immediately.
+

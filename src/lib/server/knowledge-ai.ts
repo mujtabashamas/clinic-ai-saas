@@ -47,7 +47,8 @@ export async function createGroundedAnswer(question: string, passages: Array<{ c
     config: {
       systemInstruction: "Answer only from the approved clinic sources provided. Be concise and plain. Cite supporting passages using [1], [2], and so on. Do not provide diagnosis, personalised medical advice, guaranteed outcomes, or unsupported claims. If the sources do not answer the question, reply exactly: NOT_SUPPORTED",
       temperature: 0.1,
-      maxOutputTokens: 300,
+      maxOutputTokens: 500,
+      thinkingConfig: { thinkingBudget: 0 },
     },
   });
   return {text:response.text?.trim()??"",inputTokens:response.usageMetadata?.promptTokenCount??0,outputTokens:response.usageMetadata?.candidatesTokenCount??0};

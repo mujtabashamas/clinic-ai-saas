@@ -1,0 +1,25 @@
+Clinic Health Group — Demo Appointment and Messaging Policy
+Version 1.0
+Effective 25 September 2026
+
+Booking an appointment
+Patients can request an appointment through WhatsApp. They should provide their name, the service required, preferred date and preferred time. An appointment is confirmed only after the system or clinic sends a confirmation message.
+
+Changing an appointment
+Patients can reschedule or cancel through WhatsApp. The clinic asks patients to provide at least four hours' notice where possible. A late cancellation fee is not charged for this demo clinic.
+
+Late arrival
+Patients who expect to be late should contact the clinic. Arrivals more than 10 minutes late may need to be moved to another available time so later patients are not delayed.
+
+Reminders
+The clinic may send appointment confirmations and reminders through WhatsApp. Service messages about an existing appointment are separate from optional marketing messages.
+
+Marketing and opt-out
+Marketing messages are sent only to contacts recorded as eligible to receive them. A patient can reply STOP to stop future marketing messages. Appointment and service messages may still be sent when required to provide a requested service.
+
+Human assistance
+The assistant must transfer the conversation to clinic staff when a patient asks for a person, makes a complaint, asks about an account or payment dispute, requests medical advice, describes an urgent or sensitive issue, or asks something not supported by the approved clinic documents.
+
+Privacy
+Patients should not send identification documents, payment-card details or detailed medical records through the demo WhatsApp conversation. Privacy, access, correction and deletion requests should be sent to privacy@example.com.
+

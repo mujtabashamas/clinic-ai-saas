@@ -109,6 +109,8 @@ function InboxControls({filter,setFilter,query,setQuery}:{filter:(typeof filters
   return <div className="shrink-0 border-b border-slate-100 bg-white p-4">
     <div className="mb-3 flex items-center justify-between"><div><p className="text-sm font-semibold text-slate-900">Inbox</p><p className="mt-0.5 text-[11px] text-slate-500">Your clinic conversations</p></div><span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><MessageCircle size={15}/></span></div>
     <div className="relative"><Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"/><input value={query} onChange={(event)=>setQuery(event.target.value)} placeholder="Search name or message" className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-xs outline-none transition focus:border-blue-300 focus:bg-white focus:ring-4 focus:ring-blue-50"/></div>
-    <div className="mt-3 grid grid-cols-2 gap-1 rounded-xl bg-slate-100/80 p-1 sm:grid-cols-4">{filters.map((item)=><button key={item} type="button" onClick={()=>setFilter(item)} className={`ui-interactive rounded-lg px-2 py-1.5 text-[10px] font-semibold sm:text-[11px] ${filter===item?"bg-white text-blue-700 shadow-sm":"text-slate-500 hover:text-slate-800"}`}>{item}</button>)}</div>
+    <div role="group" aria-label="Filter conversations" className="mt-3 flex flex-nowrap gap-1 overflow-x-auto overscroll-x-contain rounded-xl bg-slate-100/80 p-1">
+      {filters.map((item)=><button key={item} type="button" aria-pressed={filter===item} onClick={()=>setFilter(item)} className={`ui-interactive shrink-0 whitespace-nowrap rounded-lg px-3 py-2 text-[11px] leading-4 font-semibold ${filter===item?"bg-blue-600 text-white shadow-sm shadow-blue-900/15":"text-slate-500 hover:bg-white hover:text-slate-800"}`}>{item}</button>)}
+    </div>
   </div>;
 }

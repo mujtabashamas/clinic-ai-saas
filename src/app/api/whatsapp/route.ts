@@ -3,7 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { callStore, upsertCall, type TranscriptEntry } from "../../../../server/store";
 import { requestConversationHandover, saveWhatsAppExchange, updateWhatsAppDeliveryStatus, withdrawWhatsAppConsent } from "@/lib/server/database";
 import { answerKnowledgeQuestion, resolveClinicId } from "@/lib/server/knowledge";
-import { bookWhatsAppAppointment, cancelWhatsAppAppointment, findClinicMetaConnection, rescheduleWhatsAppAppointment } from "@/lib/server/repositories";
+import { createConversationalReply } from "@/lib/server/knowledge-ai";
+import { bookWhatsAppAppointment, cancelWhatsAppAppointment, findClinicMetaConnection, recordUsage, rescheduleWhatsAppAppointment } from "@/lib/server/repositories";
 
 export const runtime = "nodejs";
 
@@ -95,6 +96,47 @@ function fallbackReply(message: string) {
   }
 
   return "Hi, this is the clinic’s WhatsApp assistant. I can help with clinic information, appointments, or connect you with a staff member. What do you need help with?";
+}
+
+function isConversationalMessage(message: string) {
+  const normalized = message
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s']/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return [
+    /^(hi|hello|hey|hiya)( there)?$/,
+    /^good (morning|afternoon|evening)$/,
+    /^(thanks|thank you|thank you very much|thanks a lot|much appreciated)$/,
+    /^(ok|okay|alright|all right|got it|sure)$/,
+    /^(bye|goodbye|see you|talk later)$/,
+    /^(help|menu|start|what can you do|how can you help me)$/,
+    /^(how are you|how are you doing)$/,
+    /^(who are you|what are you)$/,
+  ].some((pattern) => pattern.test(normalized));
+}
+
+async function conversationalReply(clinicId: string, callSid: string, message: string) {
+  try {
+    const history = (callStore.get(callSid)?.transcript ?? []).map((item) => ({
+      speaker: item.speaker,
+      text: item.text,
+    }));
+    const generated = await createConversationalReply(message, history);
+    if (!generated.text) return fallbackReply(message);
+    await recordUsage(
+      clinicId,
+      "vertex_ai",
+      "conversation_tokens",
+      generated.inputTokens + generated.outputTokens,
+      0,
+      { inputTokens: generated.inputTokens, outputTokens: generated.outputTokens },
+    );
+    return generated.text;
+  } catch (error) {
+    console.warn("[whatsapp] Conversational reply error:", error);
+    return fallbackReply(message);
+  }
 }
 
 async function appointmentReply(clinicId:string,phone:string,name:string|undefined,message:string){const parts=message.split("|").map(value=>value.trim());const command=parts[0]?.toUpperCase();try{if(command==="BOOK"&&parts.length===4){await bookWhatsAppAppointment({clinicId,phone,name,service:parts[1],date:parts[2],time:parts[3]});return `Your ${parts[1]} appointment is confirmed for ${parts[2]} at ${parts[3]}.`;}if(command==="CANCEL"&&parts.length===3){await cancelWhatsAppAppointment({clinicId,phone,date:parts[1],time:parts[2]});return `Your appointment on ${parts[1]} at ${parts[2]} has been cancelled.`;}if(command==="RESCHEDULE"&&parts.length===5){await rescheduleWhatsAppAppointment({clinicId,phone,oldDate:parts[1],oldTime:parts[2],newDate:parts[3],newTime:parts[4]});return `Your appointment has been moved to ${parts[3]} at ${parts[4]}.`;}}catch(error){return error instanceof Error&&error.message.includes("overlap")?"That time is no longer available. Please choose another time.":"I could not update that appointment. I’ll pass this to clinic staff.";}if(/\b(book|appointment)\b/i.test(message))return "To book, reply: BOOK | service | YYYY-MM-DD | HH:MM. To cancel, reply: CANCEL | YYYY-MM-DD | HH:MM. To move a booking, reply: RESCHEDULE | old date | old time | new date | new time.";return null;}
@@ -222,9 +264,10 @@ export async function POST(req: NextRequest) {
       const lower=callerText.toLowerCase().trim();
       const isOptOut=/^(stop|unsubscribe|cancel marketing|opt out|quit)$/i.test(lower);
       const needsHuman=/\b(human|staff|complaint|urgent|emergency|speak to someone)\b/i.test(lower);
-      const bookingReply=!isOptOut&&!needsHuman?await appointmentReply(clinicId,message.from,contact?.profile?.name,callerText):null;
+      const casualReply=!isOptOut&&!needsHuman&&isConversationalMessage(callerText)?await conversationalReply(clinicId,callSid,callerText):null;
+      const bookingReply=!isOptOut&&!needsHuman&&!casualReply?await appointmentReply(clinicId,message.from,contact?.profile?.name,callerText):null;
       if(isOptOut)await withdrawWhatsAppConsent(clinicId,message.from);
-      const reply=isOptOut?"You have been opted out of clinic marketing messages. You can still receive replies and appointment service messages.":needsHuman?"I’ve passed this conversation to the clinic team. A staff member will reply as soon as possible.":bookingReply??await generateReply(clinicId,callerText);
+      const reply=isOptOut?"You have been opted out of clinic marketing messages. You can still receive replies and appointment service messages.":needsHuman?"I’ve passed this conversation to the clinic team. A staff member will reply as soon as possible.":casualReply??bookingReply??await generateReply(clinicId,callerText);
 
       const outgoingMessageId = await sendWhatsAppText(message.from, reply,tenantConnection?{token:tenantConnection.credentials.accessToken,phoneNumberId}:undefined);
 
